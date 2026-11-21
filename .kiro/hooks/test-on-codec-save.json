@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Test on Codec Save",
+    "trigger": "PostFileSave",
+    "matcher": "src/codec/.*\\.ts$",
+    "action": {
+      "type": "command",
+      "command": "npm run test:roundtrip"
+    }
+  }]
+}

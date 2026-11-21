@@ -1,0 +1,120 @@
+.noise-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.control-value {
+  font-family: 'Courier New', monospace;
+  color: #00ff88;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+}
+
+.slider {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+.substitution-slider {
+  background: linear-gradient(90deg, rgba(255, 0, 0, 0.3) 0%, rgba(255, 0, 0, 0.7) 100%);
+}
+
+.substitution-slider::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #ff0000 0%, #ff4444 100%);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.dropout-slider {
+  background: linear-gradient(90deg, rgba(138, 43, 226, 0.3) 0%, rgba(138, 43, 226, 0.7) 100%);
+}
+
+.dropout-slider::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #8a2be2 0%, #9370db 100%);
+  box-shadow: 0 0 10px rgba(138, 43, 226, 0.8);
+}
+
+.reads-slider {
+  background: linear-gradient(90deg, rgba(0, 255, 136, 0.3) 0%, rgba(0, 255, 136, 0.7) 100%);
+}
+
+.reads-slider::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+}
+
+.slider:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.seed-input {
+  padding: 0.75rem;
+  background: rgba(30, 30, 30, 0.8);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.seed-input:focus {
+  outline: none;
+  border-color: rgba(138, 43, 226, 0.6);
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+}
+
+.seed-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-hint {
+  font-size: 0.75rem;
+  color: #888;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .noise-controls {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

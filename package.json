@@ -1,0 +1,41 @@
+{
+  "name": "genome-commit",
+  "version": "0.1.0",
+  "description": "Encode git repositories as DNA oligos with synthesis constraints",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:roundtrip": "vitest run --grep roundtrip",
+    "cli": "node --loader ts-node/esm src/cli/index.ts"
+  },
+  "keywords": [
+    "dna-storage",
+    "git",
+    "codec",
+    "error-correction",
+    "kiroween"
+  ],
+  "author": "Tharun Rathod",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vitest": "^1.1.0"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "reed-solomon": "^4.0.0",
+    "wasm-reed-solomon-erasure": "^0.2.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Pre-Commit Fixture Verification",
+    "trigger": "PreToolUse",
+    "matcher": "execute_pwsh",
+    "action": {
+      "type": "command",
+      "command": "node -e \"const stdin = process.stdin; let data = ''; stdin.on('data', chunk => data += chunk); stdin.on('end', () => { const ctx = JSON.parse(data); if (ctx.toolInput?.command?.includes('git commit')) { console.log('Running fixture verification before commit...'); const result = require('child_process').spawnSync('npm', ['run', 'test:roundtrip'], {stdio: 'inherit'}); process.exit(result.status === 0 ? 0 : 2); } });\""
+    }
+  }]
+}

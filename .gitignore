@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+dist/
+
+# Build outputs
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Testing
+coverage/
+
+# Temporary
+*.tmp
+*.log
+verify-bundle-*.bundle
+verify-repo-*
+temp-repo-*
+
+# Note: .kiro/ is NOT ignored - it's part of the submission
