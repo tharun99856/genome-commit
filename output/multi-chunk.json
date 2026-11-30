@@ -1,0 +1,31 @@
+{
+  "version": "multi-chunk-v1",
+  "bundleSize": 605,
+  "multiChunk": {
+    "totalChunks": 2,
+    "chunkSize": 512,
+    "bundleSize": 605,
+    "rsConfigs": [
+      {
+        "dataShards": 16,
+        "parityShards": 8,
+        "shardSize": 32
+      },
+      {
+        "dataShards": 3,
+        "parityShards": 2,
+        "shardSize": 32
+      }
+    ]
+  },
+  "stats": {
+    "bundleSize": 605,
+    "dataShards": 19,
+    "parityShards": 10,
+    "totalOligos": 29,
+    "redundancyRatio": 1.5263157894736843,
+    "avgScreeningAttempts": 5.896551724137931,
+    "allConstraintsPassed": true
+  },
+  "timestamp": "2026-11-30T15:08:29.980Z"
+}

@@ -29,6 +29,8 @@ export interface EncodeResultV2 {
 export interface OligoV2 extends Oligo {
   shardIndex: number;            // Which RS shard this represents
   isParityShard: boolean;        // Data or parity?
+  chunkIndex?: number;           // For multi-chunk encoding
+  totalChunks?: number;          // For multi-chunk encoding
 }
 
 export interface EncodeStatsV2 {
