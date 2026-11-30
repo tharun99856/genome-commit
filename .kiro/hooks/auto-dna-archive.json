@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto DNA Archive",
+      "trigger": "PostFileSave",
+      "description": "Automatically archives TypeScript files to DNA storage on save",
+      "matcher": "\\\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node -e \"const data = require('fs').readFileSync(process.stdin.fd, 'utf-8'); const ctx = JSON.parse(data); if (ctx.path && ctx.path.endsWith('.ts')) { console.log('🧬 Auto-archiving to DNA...'); require('child_process').execSync('git add . && git diff --cached --stat', {stdio:'inherit'}); }\"",
+        "timeout": 30
+      }
+    }
+  ]
+}
