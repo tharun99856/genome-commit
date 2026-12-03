@@ -37,49 +37,41 @@ Record 3 simple things:
 
 ---
 
-## 🎬 Scene 4: Running the Demo (40 seconds)
-**SHOW: Terminal - Run the command**
+## 🎬 Scene 3: Terminal Demo (40 seconds)
+**SHOW: Terminal - Run the demo**
 
 **SAY:**
-> "Let me show you. I'll run the demo now."
+> "Let me run it. A real git repository, 605 bytes, becomes 29 DNA strands. Every strand follows the biochemistry rules: 40 to 60 percent GC content, no run longer than three consecutive bases."
 
-**TYPE & RUN:**
-```bash
-npx tsx demo.ts
-```
+**WAIT FOR IT TO ENCODE, THEN SAY:**
+> "Now I damage it. Five percent substitution errors, three percent dropout, and one strand is gone."
 
-**SAY WHILE IT RUNS:**
-> "First, it encodes a git repository into DNA. 605 bytes becomes 29 DNA strands. Each strand follows DNA rules - 40 to 60 percent GC content, no more than 3 repeated letters."
-
-**WAIT FOR OUTPUT, THEN SAY:**
-> "Now it simulates damage. 5 percent errors. 3 percent dropout. One strand is lost."
-
-**WAIT MORE, THEN SAY:**
-> "Now it recovers the data. It detects the missing strand. Uses Reed-Solomon to fix it. And runs git verification. Everything passes. Perfect recovery!"
+**WAIT FOR RECOVERY, THEN SAY:**
+> "The decoder flags the missing strand. Reed-Solomon rebuilds it. Git verification runs: bundle verify and fsck. Everything passes. The repository comes back intact. About 172 milliseconds total."
 
 ---
 
-## 🎬 Scene 5: Show Testing (15 seconds)
-**SHOW: Terminal - Run tests**
+## 🎬 Scene 5: Statistical Proof (20 seconds)
+**SHOW: Terminal - Run Gate 1 test**
 
 **SAY:**
-> "The project has full tests. Let me show you."
+> "One run proves nothing, so here is the statistical test. One hundred random trials on 2-kilobyte repositories, five percent substitution and three percent dropout."
 
 **TYPE & RUN:**
 ```bash
-npm test -- --run
+npx vitest run tests/property/gate1-full.test.ts
 ```
 
-**SAY:**
-> "92 percent test coverage. 91 tests pass. All DNA rules followed. Git verification passes."
+**WAIT FOR 100/100 RESULT, THEN SAY:**
+> "One hundred out of one hundred recovered, bit-perfect, at about 158 milliseconds each."
 
 ---
 
-## 🎬 Scene 6: Results (15 seconds)
-**SHOW: GitHub README (scroll to achievements)**
+## 🎬 Scene 6: Results Summary (10 seconds)
+**SHOW: GitHub README (achievements section)**
 
 **SAY:**
-> "Here's what works. Survives 5 percent errors. Survives 3 percent data loss. Error correction is 2 times better. Works in under 1 second. Perfect data recovery."
+> "Here's what works. Survives 5 percent errors. Survives 3 percent data loss. Error correction is 2 times better when using git hashes. Works in under 200 milliseconds."
 
 ---
 
