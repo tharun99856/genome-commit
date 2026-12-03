@@ -2,18 +2,13 @@
 
 > **Git repositories archived in DNA with git-hash-guided Reed-Solomon erasure coding**
 
-[![Tests](https://img.shields.io/badge/tests-92%25%20passing-brightgreen)]()
-[![License](https://img.shields.io/badge/license-MIT-blue)]()
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)]()
-
 ⚠️ **IMPORTANT: This is a simulation.** No wet-lab synthesis was performed. All DNA storage properties (noise, constraints, sequencing) are modeled in software.
 
 ## 🔗 Quick Links
 
 - **Repository**: [github.com/tharun99856/genome-commit](https://github.com/tharun99856/genome-commit)
-- **Try Online**: [StackBlitz Demo](https://stackblitz.com/github/tharun99856/genome-commit)
-- **Video Demo**: Coming soon
-- **Built for**: [Kiroween 2026 Hackathon](https://kiro.dev)
+- **Video Demo**: [YouTube - 2 min walkthrough](https://youtu.be/l7TxCrQtep0)
+- **Category**: Frankenstein (Novel Integration) - Kiroween 2026
 
 ---
 
@@ -55,36 +50,28 @@ Step 3: Recovering with RS erasure decoding...
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Node.js 18+
-- Git
-
-### Installation
 ```bash
+# Clone and install
 git clone https://github.com/tharun99856/genome-commit.git
 cd genome-commit
 npm install
-```
 
-### Run Demo
-```bash
-# Quick demo (10 seconds)
+# Run demo (10 seconds)
 npx tsx demo.ts
 
-# Gate 1 validation (20 seconds)
+# Run Gate 1 validation (20 seconds)
 npx vitest run tests/property/gate1-full.test.ts
 ```
 
-### Expected Output
+**Expected Output:**
 ```
-🧬 GENOME COMMIT - DEMO
 ✅ Encoded 605 bytes → 29 oligos
-✅ Damaged: 1 oligo lost, 28 surviving
+✅ Damaged: 1 oligo lost, 28 surviving  
 ✅ Git verification PASSED
 🏆 Perfect recovery!
 
-Gate 1: 100/100 trials passed (100.0%)
-Average: 183ms per trial
+Gate 1: 100/100 trials passed (100%)
+Average: 167ms per trial
 ```
 
 ---
@@ -406,44 +393,22 @@ Total test time: 18.3 seconds
 
 ---
 
-## 📝 License
-
-MIT License - See [LICENSE](LICENSE) file
-
----
-
 ## 🙏 Acknowledgments
 
-- **wasm-reed-solomon-erasure** library for production-grade RS coding
-- **Kiro IDE** for AI-assisted development
-- **DNA storage research community** for constraint data
-- **Git project** for robust version control primitives
+- **Kiro IDE** - AI-assisted development environment
+- **wasm-reed-solomon-erasure** - Production-grade RS library
+- **DNA storage research** - Goldman et al., Erlich & Zielinski
+- **Git project** - Robust version control primitives
 
 ---
 
 ## 📧 Contact
 
-Built for **Kiroween 2026 Hackathon**
-
 **Author**: Tharun Rathod  
 **GitHub**: [@tharun99856](https://github.com/tharun99856)  
-**Project**: Genome Commit  
-**Repository**: [github.com/tharun99856/genome-commit](https://github.com/tharun99856/genome-commit)  
-**Category**: Frankenstein (Novel Integration)
-
----
-
-## 🎬 Video Demo
-
-Coming soon: 3-minute demonstration video
-
-### Demo Script
-1. **Setup** (10s): Show git repository
-2. **Encode** (20s): Git → DNA oligos
-3. **Damage** (15s): Simulate 5% errors + 3% dropout
-4. **Recover** (30s): RS erasure decode
-5. **Verify** (20s): git fsck passes
-6. **Innovation** (25s): Explain hash-guided erasure detection
+**Project**: [github.com/tharun99856/genome-commit](https://github.com/tharun99856/genome-commit)  
+**Video**: [YouTube Demo - 2 minutes](https://youtu.be/l7TxCrQtep0)  
+**Category**: Frankenstein (Novel Integration) - Kiroween 2026
 
 ---
 
