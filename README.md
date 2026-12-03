@@ -7,7 +7,8 @@
 ## 🔗 Quick Links
 
 - **Repository**: [github.com/tharun99856/genome-commit](https://github.com/tharun99856/genome-commit)
-- **Video Demo**: [YouTube - 2 min walkthrough](https://youtu.be/l7TxCrQtep0)
+- **Blog Post**: [I Stored Git Repos in DNA Before My Curiosity Ran Out](https://dev.to/tharun_rathod_780d2242e87/i-stored-git-repos-in-dna-before-my-curiosity-ran-outkiro-reed-solomon-5cgb)
+- **Try Online**: [StackBlitz Demo](https://stackblitz.com/github/tharun99856/genome-commit)
 - **Category**: Frankenstein (Novel Integration) - Kiroween 2026
 
 ---
