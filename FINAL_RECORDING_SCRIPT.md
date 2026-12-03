@@ -107,16 +107,17 @@ cls
 npx vitest run tests/property/gate1-full.test.ts
 ```
 
-**SAY WHEN PROGRESS SHOWS:**
-> "One hundred out of one hundred recovered, bit-perfect, at about 158 milliseconds each."
+**WAIT FOR PROGRESS (speed up 2x in editing), THEN SAY:**
+> "One hundred out of one hundred recovered, bit-perfect, at about 183 milliseconds each."
 
 **ACTION:**
-- Speed up the progress section 2x in editing
 - Show final results box clearly:
   - "Trials: 100"
   - "Passed: 100/100 (100.0%)"  
-  - "Total time: 15764ms (158ms/trial)"
+  - "Total time: 18336ms (183ms/trial)"
   - "GATE 1 PASSED: 100/100 LOSSLESS!"
+
+**⚠️ IMPORTANT: Do NOT run `npm test` - only run Gate 1 test!**
 
 ---
 
@@ -163,9 +164,9 @@ npx vitest run tests/property/gate1-full.test.ts
 
 Based on the actual test output:
 
-✅ **"100 out of 100 trials passed"** - shown on screen
+✅ **"100 out of 100 trials passed"** - Gate 1 test shows this
 ✅ **"Bit-perfect recovery"** - shown on screen  
-✅ **"158 milliseconds per trial"** - shown on screen
+✅ **"183 milliseconds per trial"** - Gate 1 shows this
 ✅ **"5% substitution + 3% dropout"** - shown on screen
 ✅ **"2x error correction when using erasures"** - theoretical, correct
 ✅ **"100% constraint compliance"** - shown in demo output
@@ -175,11 +176,28 @@ Based on the actual test output:
 
 ## ❌ Claims to AVOID
 
-❌ **"92% test coverage"** - never shown in recording
-❌ **"91 tests pass"** - never shown in recording
+❌ **"All tests pass"** - some old RS tests fail (not used)
+❌ **"92% test coverage"** - never shown
 ❌ **"Perfect recovery every time"** - only say "100 of 100 trials"
-❌ **"Works in under 1 second"** - say "under 200 milliseconds"
 ❌ **Any wet-lab claims** - this is a simulation
+
+---
+
+## 🎬 Commands to Record
+
+**Scene 3: Demo**
+```bash
+cls
+npx tsx demo.ts
+```
+
+**Scene 4: Gate 1 Validation**
+```bash
+cls
+npx vitest run tests/property/gate1-full.test.ts
+```
+
+**⚠️ DO NOT RUN: `npm test` - it shows failing old tests!**
 
 ---
 
