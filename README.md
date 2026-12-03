@@ -8,6 +8,13 @@
 
 ⚠️ **IMPORTANT: This is a simulation.** No wet-lab synthesis was performed. All DNA storage properties (noise, constraints, sequencing) are modeled in software.
 
+## 🔗 Quick Links
+
+- **Repository**: [github.com/tharun99856/genome-commit](https://github.com/tharun99856/genome-commit)
+- **Try Online**: [StackBlitz Demo](https://stackblitz.com/github/tharun99856/genome-commit)
+- **Video Demo**: Coming soon
+- **Built for**: [Kiroween 2026 Hackathon](https://kiro.dev)
+
 ---
 
 ## 🎯 The Innovation
@@ -54,7 +61,7 @@ Step 3: Recovering with RS erasure decoding...
 
 ### Installation
 ```bash
-git clone <this-repo>
+git clone https://github.com/tharun99856/genome-commit.git
 cd genome-commit
 npm install
 ```
@@ -399,8 +406,10 @@ MIT License - See [LICENSE](LICENSE) file
 
 Built for **Kiroween 2026 Hackathon**
 
-**Author**: [Your Name]  
+**Author**: Tharun Rathod  
+**GitHub**: [@tharun99856](https://github.com/tharun99856)  
 **Project**: Genome Commit  
+**Repository**: [github.com/tharun99856/genome-commit](https://github.com/tharun99856/genome-commit)  
 **Category**: Frankenstein (Novel Integration)
 
 ---
