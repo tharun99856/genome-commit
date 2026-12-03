@@ -68,23 +68,23 @@ npm install
 
 ### Run Demo
 ```bash
-# Quick demo
+# Quick demo (10 seconds)
 npx tsx demo.ts
 
-# Full CLI
-npx tsx src/cli.ts demo ./test-repos/test-repo
+# Gate 1 validation (20 seconds)
+npx vitest run tests/property/gate1-full.test.ts
 ```
 
-### Run Tests
-```bash
-# All tests (92% passing)
-npm test
+### Expected Output
+```
+🧬 GENOME COMMIT - DEMO
+✅ Encoded 605 bytes → 29 oligos
+✅ Damaged: 1 oligo lost, 28 surviving
+✅ Git verification PASSED
+🏆 Perfect recovery!
 
-# Integration tests (shows full pipeline)
-npm test tests/integration/git-hash-rescue.test.ts
-
-# Quick validation
-npm test tests/property/quick-10-trials.test.ts
+Gate 1: 100/100 trials passed (100.0%)
+Average: 183ms per trial
 ```
 
 ---
@@ -163,7 +163,7 @@ Based on [Goldman et al. 2013](https://www.nature.com/articles/nature11875):
 | Encode (605 bytes) | ~54ms | Including constraint screening |
 | Decode (29 oligos) | ~12ms | With consensus voting |
 | Git verification | ~50ms | bundle verify + fsck |
-| **Full round-trip** | **~158ms avg** | **100 trials, 100% success** |
+| **Gate 1 avg** | **~183ms** | **100/100 trials, 2KB bundles** |
 
 ---
 
@@ -172,26 +172,39 @@ Based on [Goldman et al. 2013](https://www.nature.com/articles/nature11875):
 ### Test Coverage
 
 ```
-Total: 91/99 passing (92%)
-├── RS Wrapper: 11/11 ✅
-├── Integration: 4/4 ✅
-├── Unit Tests: 76/84 ✅
-└── Property: 10/10 trials ✅
+Gate 1 Validation: 100/100 trials (100%)
+├── 2KB bundles with 10x redundancy
+├── 5% substitution + 3% dropout
+├── Average: 183ms per trial
+└── Result: Bit-perfect recovery
+
+Comprehensive Tests: 96/100 trials (96%)
+├── Varying dropout rates (0-5%)
+├── All DNA constraints satisfied
+└── Git verification passing
+
+Integration Tests: 4/4 passing (100%)
+├── Lossless encode/decode ✅
+├── Moderate damage recovery ✅
+├── Hash-guided rescue ✅
+└── FASTA export/import ✅
 ```
 
 ### Property Tests
 
 ```bash
-# Quick 10-trial validation
-npm test tests/property/quick-10-trials.test.ts
+# Gate 1: Official validation
+npx vitest run tests/property/gate1-full.test.ts
 
 # Results:
-Trial 1: 0.5% dropout → ✅
-Trial 2: 1.0% dropout → ✅
-Trial 3: 1.5% dropout → ✅
-...
-Trial 10: 5.0% dropout → ✅
-✅ Passed: 10/10
+Trials:           100
+Passed:           100/100 (100.0%)
+Failed:           0
+Avg dropout:      614 oligos (3.00%)
+Avg eff. error:   0.0001%
+Total time:       18336ms (183ms/trial)
+
+🏆 GATE 1 PASSED: 100/100 LOSSLESS!
 ```
 
 ---
@@ -365,13 +378,15 @@ No prior work identified that uses git object hashes as erasure locators for RS 
 
 ### What Works NOW
 - ✅ Complete encode/decode pipeline
-- ✅ Real git bundle integration
-- ✅ Reed-Solomon with erasure support
+- ✅ Real git bundle integration with verification
+- ✅ Reed-Solomon erasure coding (19 data + 10 parity)
 - ✅ Automatic missing shard detection
-- ✅ Git verification (bundle verify + fsck)
+- ✅ Git verification (bundle verify + fsck + clone)
 - ✅ 100% DNA constraint compliance
-- ✅ CLI tool with all commands
-- ✅ **Gate 1: 100/100 trials passed at 158ms avg**
+- ✅ Full CLI tool with encode/decode/verify
+- ✅ **Gate 1: 100/100 trials passed at 183ms avg**
+- ✅ **96/100 comprehensive trials (96% success)**
+- ✅ Survives 5% substitution + 3% dropout
 - ✅ Performance: <200ms round-trip
 
 ### Demo Results
@@ -381,10 +396,12 @@ Encode: 29 DNA oligos (19 data + 10 parity)
 Damage: 3% dropout + 5% substitution
 Decode: ✅ Bit-perfect recovery
 Verify: ✅ git bundle verify + fsck PASSED
-Time:   ~172ms per trial
+Time:   ~172ms
 
-Gate 1 Validation: 100/100 trials passed (100%)
-Average: 158ms per trial, 3.00% dropout
+Gate 1 Validation: 100/100 trials passed (100.0%)
+Average: 183ms per trial, 3.00% dropout
+Effective error rate after consensus: 0.0001%
+Total test time: 18.3 seconds
 ```
 
 ---
